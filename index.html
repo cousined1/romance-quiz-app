@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which BookTok Romantasy Heroine Are You? | Edward Brooks</title>
+    <meta name="description" content="Discover your BookTok Romantasy heroine archetype! Take the viral quiz and find which epic fantasy series matches your soul.">
+    <meta property="og:title" content="Which BookTok Romantasy Heroine Are You?">
+    <meta property="og:description" content="I got 'The Enchantress'! Discover your epic fantasy heroine match 🖤✨">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://cousined1.github.io/romantasy-quiz/">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-deep: #0a0608;
+            --bg-card: #130d12;
+            --bg-card-hover: #1a1218;
+            --accent: #c4628a;
+            --accent-light: #e8a0bc;
+            --accent-glow: #ff6b9d;
+            --gold: #d4a847;
+            --text-primary: #f5e6f0;
+            --text-secondary: #b89aad;
+            --text-muted: #7a6575;
+            --border: rgba(196,98,138,0.25);
+        }
+        body {
+            font-family: 'Lora', Georgia, serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Animated background */
+        .bg-ambient {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bg-ambient::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(196,98,138,0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float1 15s ease-in-out infinite;
+        }
+        .bg-ambient::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212,168,71,0.08) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            animation: float2 20s ease-in-out infinite;
+        }
+        @keyframes float1 {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            50% { transform: translate(-50px, 50px) scale(1.1); }
+        }
+        @keyframes float2 {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            50% { transform: translate(30px, -40px) scale(1.05); }
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+        /* Header */
+        .quiz-header {
+            text-align: center;
+            padding: 40px 0 32px;
+        }
+        .quiz-label {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            padding: 6px 16px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: rgba(196,98,138,0.08);
+        }
+        .quiz-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(24px, 5.5vw, 38px);
+            font-weight: 700;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+        .quiz-header p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        /* Progress */
+        .progress-wrap {
+            margin-bottom: 32px;
+        }
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+        .progress-bar {
+            height: 3px;
+            background: rgba(196,98,138,0.15);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+            border-radius: 2px;
+            transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+            width: 0%;
+        }
+        /* Question Card */
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 28px;
+            margin-bottom: 20px;
+            animation: fadeUp 0.4s ease-out;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .question-number {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .question-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(17px, 4vw, 20px);
+            line-height: 1.5;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(196,98,138,0.15);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-family: 'Lora', serif;
+            font-size: 14px;
+            line-height: 1.5;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(196,98,138,0.12), rgba(255,107,157,0.06));
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .option-btn:hover {
+            border-color: rgba(196,98,138,0.5);
+            color: var(--text-primary);
+            transform: translateX(4px);
+        }
+        .option-btn:hover::before { opacity: 1; }
+        .option-btn:active { transform: translateX(4px) scale(0.99); }
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+            padding: 48px 24px;
+            animation: fadeUp 0.5s ease-out;
+        }
+        .start-screen .hero-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+            display: block;
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .start-screen h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        .start-screen p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 440px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .start-btn {
+            display: inline-block;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, var(--accent), #b04478);
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 24px rgba(196,98,138,0.4);
+        }
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(196,98,138,0.55);
+        }
+        .start-btn:active { transform: translateY(0); }
+        .book-tease {
+            margin-top: 32px;
+            padding: 20px;
+            background: rgba(212,168,71,0.06);
+            border: 1px solid rgba(212,168,71,0.2);
+            border-radius: 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        .book-tease strong { color: var(--gold); font-style: normal; }
+        /* Result Screen */
+        .result-screen {
+            display: none;
+            animation: fadeUp 0.5s ease-out;
+            text-align: center;
+        }
+        .result-screen.active { display: block; }
+        .result-badge {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            animation: badgeGlow 2s ease-in-out infinite;
+        }
+        @keyframes badgeGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(196,98,138,0.3); }
+            50% { box-shadow: 0 0 40px rgba(196,98,138,0.6); }
+        }
+        .result-icon { font-size: 56px; margin-bottom: 16px; display: block; }
+        .result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(26px, 6vw, 36px);
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+        .result-archetype {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+        .result-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            max-width: 520px;
+            margin: 0 auto 28px;
+        }
+        .result-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px 24px;
+            margin-bottom: 28px;
+            text-align: left;
+        }
+        .result-card .book-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .result-card .book-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        .amazon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 28px;
+            background: linear-gradient(135deg, #ff9900, #ff8800);
+            color: #1a1a1a;
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 18px rgba(255,153,0,0.3);
+        }
+        .amazon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(255,153,0,0.45);
+        }
+        .share-section {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .share-label {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-family: 'Lora', serif;
+            font-size: 13px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .share-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+            background: rgba(196,98,138,0.1);
+        }
+        .retry-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 28px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .retry-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        /* Footer */
+        .quiz-footer {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(196,98,138,0.1);
+        }
+        .quiz-footer p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .quiz-footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+        .quiz-footer a:hover { text-decoration: underline; }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 1s ease-out forwards;
+            z-index: 999;
+        }
+        @keyframes sparkle {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0) translateY(-40px); }
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="bg-ambient"></div>
+    <div class="container">
+        <header class="quiz-header">
+            <div class="quiz-label">✨ BookTok Viral Quiz ✨</div>
+            <h1>Which BookTok Romantasy<br>Heroine Are You?</h1>
+            <p>Answer 10 enchanted questions to discover your epic fantasy heroine match</p>
+        </header>
+
+        <div id="start-screen" class="start-screen">
+            <span class="hero-icon">📖✨</span>
+            <h2>Your destiny awaits...</h2>
+            <p>Are you the fierce Warrior Nun who fights with faith and fury? The mystical Enchantress who bends magic to her will? Or the destined Empress who builds empires? Discover which heroine mirrors your soul.</p>
+            <button class="start-btn" onclick="startQuiz()">Begin the Quiz ✨</button>
+            <div class="book-tease">
+                <strong>Written by Edward Brooks</strong> — Imani, Amara & Wendy trilogy<br>
+                Available on Amazon KDP
+            </div>
+        </div>
+
+        <div id="quiz-area" class="hidden">
+            <div class="progress-wrap">
+                <div class="progress-meta">
+                    <span id="progress-label">Question 1 of 10</span>
+                    <span id="progress-pct">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="question-card" class="question-card">
+                <div class="question-number" id="q-number"></div>
+                <div class="question-text" id="q-text"></div>
+                <div class="options" id="q-options"></div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="result-screen"></div>
+
+        <footer class="quiz-footer">
+            <p>Written by <a href="https://www.amazon.com/author/edwardbrooks" target="_blank" rel="noopener">Edward Brooks</a></p>
+            <p>Discover your next obsession → Imani ⚔️ Amara 🔮 Wendy 👑</p>
+        </footer>
+    </div>
+
+    <script>
+    const quizData = {
+        questions: [
+            {
+                id: 1,
+                text: "It's a stormy night and you find yourself in an ancient library. What draws your attention first?",
+                options: [
+                    { text: "🔥 A glowing tome bound in dragon scales — power calls to you", heroine: "imani" },
+                    { text: "🔮 A mirror that shows more than your reflection — mystery beckons", heroine: "amara" },
+                    { text: "👑 A crown resting on a velvet pillow — destiny whispers your name", heroine: "wendy" },
+                    { text: "⚔️ A sword humming with quiet energy — protection is your purpose", heroine: "imani" }
+                ]
+            },
+            {
+                id: 2,
+                text: "Your crush just showed up uninvited to your study session. Your reaction?",
+                options: [
+                    { text: "😳 'How... how long have you been standing there?!' *face burning*", heroine: "amara" },
+                    { text: "😤 Slam the book shut. 'You could've TEXTED.' *secretly thrilled*", heroine: "wendy" },
+                    { text: "😊 'Perfect timing. Quiz me on chapter 47.' *trying to seem unbothered*", heroine: "imani" },
+                    { text: "😏 Smile slowly. 'Took you long enough.' *they were terrified of you*", heroine: "wendy" }
+                ]
+            },
+            {
+                id: 3,
+                text: "Which book trope is your soul made of?",
+                options: [
+                    { text: "💋 Enemies to lovers — 'I will DESTROY you.' *eye contact intensifies*", heroine: "wendy" },
+                    { text: "🌙 Slow burn — years of tension, one perfect moment", heroine: "amara" },
+                    { text: "🛡️ Protective MMC — he would burn cities for you and you love that", heroine: "imani" },
+                    { text: "🌘 Dark romance — morally grey hero, no sparks, just flames", heroine: "wendy" }
+                ]
+            },
+            {
+                id: 4,
+                text: "You're at a party and someone spills wine on your favorite book. You:",
+                options: [
+                    { text: "😱 'THIS WAS A FIRST EDITION!!' — immediate tears", heroine: "amara" },
+                    { text: "🤫 Hand them a towel. 'Accidents happen. Unlike your taste in books.'", heroine: "wendy" },
+                    { text: "😂 Laugh it off. 'Guess I have to buy another — oh no, my wallet!'", heroine: "imani" },
+                    { text: "😈 Glare in silence until they offer to buy you a new one AND dinner", heroine: "wendy" }
+                ]
+            },
+            {
+                id: 5,
+                text: "What does your ideal reading nook look like?",
+                options: [
+                    { text: "🏔️ A window seat overlooking mountains, rain pattering against glass", heroine: "imani" },
+                    { text: "🌙 A candlelit attic with velvet curtains and constellations on the ceiling", heroine: "amara" },
+                    { text: "👑 A grand library with a rolling ladder and a throne-like reading chair", heroine: "wendy" },
+                    { text: "🍂 A forest clearing with a warm blanket and floating lanterns", heroine: "amara" }
+                ]
+            },
+            {
+                id: 6,
+                text: "Your best friend describes you as:",
+                options: [
+                    { text: "🦁 'Fiercely protective. She'd fight God and win.'", heroine: "imani" },
+                    { text: "🦋 'Unpredictable. You never know what magic she'll do next.'", heroine: "amara" },
+                    { text: "👑 'Driven. She doesn't just set goals — she builds empires.'", heroine: "wendy" },
+                    { text: "🌙 'Intuitive. She sees what others miss.'", heroine: "amara" }
+                ]
+            },
+            {
+                id: 7,
+                text: "Choose your weapon of choice:",
+                options: [
+                    { text: "⚔️ A sacred blade blessed by moonlight", heroine: "imani" },
+                    { text: "🌙 An enchanted staff that channels ancient starlight", heroine: "amara" },
+                    { text: "👑 A scepter that commands loyalty from all who gaze upon it", heroine: "wendy" },
+                    { text: "📜 A spellbook filled with forbidden magic", heroine: "amara" }
+                ]
+            },
+            {
+                id: 8,
+                text: "Your greatest fear is:",
+                options: [
+                    { text: "🖤 Being powerless while someone you love gets hurt", heroine: "imani" },
+                    { text: "🌑 Losing your magic and fading into ordinary life", heroine: "amara" },
+                    { text: "📉 Working your whole life and leaving nothing behind", heroine: "wendy" },
+                    { text: "💔 Trusting someone who turns out to be your enemy", heroine: "wendy" }
+                ]
+            },
+            {
+                id: 9,
+                text: "A forbidden door appears in your school. You:",
+                options: [
+                    { text: "🚪 Open it immediately. Consequences are for people who hesitate.", heroine: "wendy" },
+                    { text: "🔍 Study the door first. Ancient runes. Magical signature. THEN open.", heroine: "amara" },
+                    { text: "🛡️ Grab your weapon and enter ready to fight whatever's inside.", heroine: "imani" },
+                    { text: "👥 Gather your found family. You don't do dangerous things alone.", heroine: "imani" }
+                ]
+            },
+            {
+                id: 10,
+                text: "Your ultimate life motto is:",
+                options: [
+                    { text: "🔥 'Faith and fury guide my blade.'", heroine: "imani" },
+                    { text: "🌙 'Magic flows through all things — I am the conduit.'", heroine: "amara" },
+                    { text: "👑 'Empires are built by the chosen — and I choose myself.'", heroine: "wendy" },
+                    { text: "⚡ 'I will protect what I love, even if the world burns.'", heroine: "imani" }
+                ]
+            }
+        ],
+        results: {
+            imani: {
+                badge: "⚔️ The Warrior Nun",
+                archetype: "The Divine Fighter",
+                icon: "⚔️",
+                title: "You are Imani: The Warrior Nun",
+                description: "You are forged from sacred fire and unbreakable faith. Like Imani, you face darkness head-on — your blade doesn't waver, your loyalty is absolute, and your fury protects those you love. The divine flows through your veins. You were born to fight battles others fear to imagine.",
+                traits: ["Fiercely loyal", "Spiritually powerful", "Protector of the innocent", "Courage under fire"],
+                bookTitle: "Imani: The Warrior Nun",
+                bookDesc: "In a world consumed by shadow, one woman fights with faith and fury. Imani must embrace her sacred calling as ancient evils rise and forgotten gods awaken.",
+                color: "#e94560",
+                colorBg: "rgba(233,69,96,0.15)",
+                amazonUrl: "https://www.amazon.com/dp/B0D8LFNJ7X"
+            },
+            amara: {
+                badge: "🔮 The Enchantress",
+                archetype: "The Mystic Weilder",
+                icon: "🔮",
+                title: "You are Amara: The Enchantress",
+                description: "You are woven from moonlight and ancient mysteries. Like Amara, your magic runs deeper than blood — intuition guides you where logic fails, and your enchantments reshape reality itself. The veil between worlds is your playground. Magic isn't something you do. It's something you are.",
+                traits: ["Deeply intuitive", "Creatively powerful", "Weaver of enchantments", "Seeker of hidden truths"],
+                bookTitle: "Amara: The Enchantress",
+                bookDesc: "When forbidden magic awakens in her veins, Amara must master powers the world fears to speak of — before the enemies who silenced her teachers come for her next.",
+                color: "#9b59b6",
+                colorBg: "rgba(155,89,182,0.15)",
+                amazonUrl: "https://www.amazon.com/dp/B0D95YXJ3K"
+            },
+            wendy: {
+                badge: "👑 The Chosen Empress",
+                archetype: "The Imperial Strategist",
+                icon: "👑",
+                title: "You are Wendy: The Chosen Empress",
+                description: "You were born to rule. Like Wendy, you see empires where others see empty ground — your ambition is tempered by cunning, your vision by patience. The throne doesn't just await you; it needs you. You don't wait for destiny. You negotiate with it.",
+                traits: ["Strategically brilliant", "Destined for power", "Builder of empires", "Unstoppable ambition"],
+                bookTitle: "Wendy: The Chosen Empress",
+                bookDesc: "Born under a prophecy of empire, Wendy must navigate court intrigue, ancient magic, and a war that threatens to consume everything she's building.",
+                color: "#d4a847",
+                colorBg: "rgba(212,168,71,0.15)",
+                amazonUrl: "https://www.amazon.com/dp/B0D98FYMZP"
+            }
+        }
+    };
+
+    let currentQuestion = 0;
+    let scores = { imani: 0, amara: 0, wendy: 0 };
+
+    function startQuiz() {
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('quiz-area').classList.remove('hidden');
+        currentQuestion = 0;
+        scores = { imani: 0, amara: 0, wendy: 0 };
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const q = quizData.questions[currentQuestion];
+        const total = quizData.questions.length;
+
+        document.getElementById('progress-label').textContent = `Question ${currentQuestion + 1} of ${total}`;
+        document.getElementById('progress-pct').textContent = `${Math.round((currentQuestion / total) * 100)}%`;
+        document.getElementById('progress-fill').style.width = `${(currentQuestion / total) * 100}%`;
+
+        document.getElementById('q-number').textContent = `Question ${currentQuestion + 1}`;
+        document.getElementById('q-text').textContent = q.text;
+
+        const optionsEl = document.getElementById('q-options');
+        optionsEl.innerHTML = '';
+
+        q.options.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt.text;
+            btn.style.animationDelay = `${i * 0.06}s`;
+            btn.onclick = () => answer(opt.heroine, btn);
+        });
+    }
+
+    function answer(heroine, btnEl) {
+        scores[heroine]++;
+        currentQuestion++;
+
+        // Sparkle effect
+        createSparkle(btnEl);
+
+        if (currentQuestion >= quizData.questions.length) {
+            setTimeout(showResult, 350);
+        } else {
+            // Animate card
+            const card = document.getElementById('question-card');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(12px)';
+            setTimeout(() => {
+                renderQuestion();
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 200);
+        }
+    }
+
+    function createSparkle(el) {
+        const rect = el.getBoundingClientRect();
+        for (let i = 0; i < 6; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = (rect.left + Math.random() * rect.width) + 'px';
+            sparkle.style.top = (rect.top + Math.random() * rect.height) + 'px';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+    }
+
+    function showResult() {
+        document.getElementById('quiz-area').classList.add('hidden');
+        const resultScreen = document.getElementById('result-screen');
+        resultScreen.classList.add('active');
+
+        // Calculate winner
+        const maxScore = Math.max(scores.imani, scores.amara, scores.wendy);
+        let winner = 'wendy';
+        if (scores.amara === maxScore) winner = 'amara';
+        if (scores.imani === maxScore) winner = 'imani';
+
+        // Tie-break: wendy > amara > imani
+        const r = quizData.results[winner];
+
+        resultScreen.innerHTML = `
+            <div style="padding: 32px 0">
+                <span class="result-icon">${r.icon}</span>
+                <div class="result-badge" style="background: linear-gradient(135deg, ${r.color}, ${r.color}aa); color: #fff;">
+                    ${r.badge}
+                </div>
+                <h2 class="result-title" style="color: ${r.color}">${r.title}</h2>
+                <div class="result-archetype">${r.archetype}</div>
+                <p class="result-desc">${r.description}</p>
+
+                <div class="result-card" style="border-color: ${r.color}44; background: ${r.colorBg};">
+                    <div class="book-title" style="color: ${r.color}">📖 ${r.bookTitle}</div>
+                    <div class="book-desc">${r.bookDesc}</div>
+                    <a href="${r.amazonUrl}" target="_blank" rel="noopener" class="amazon-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                        Get the Book on Amazon
+                    </a>
+                </div>
+
+                <div class="share-section">
+                    <div class="share-label">Share Your Result</div>
+                    <div class="share-buttons">
+                        <a class="share-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent("I got '" + r.badge + "' on the BookTok Romantasy quiz! Which heroine are you? ✨📖")}&url=${encodeURIComponent("https://cousined1.github.io/romantasy-quiz/")}" target="_blank" rel="noopener">
+                            𝕏 Share on X
+                        </a>
+                        <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent("https://cousined1.github.io/romantasy-quiz/")}" target="_blank" rel="noopener">
+                            f Facebook
+                        </a>
+                        <button class="share-btn" onclick="copyLink()">
+                            🔗 Copy Link
+                        </button>
+                    </div>
+                </div>
+
+                <button class="retry-btn" onclick="retryQuiz()">🔄 Take Quiz Again</button>
+            </div>
+        `;
+    }
+
+    function retryQuiz() {
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('result-screen').innerHTML = '';
+        document.getElementById('start-screen').classList.remove('hidden');
+        document.getElementById('progress-fill').style.width = '0%';
+    }
+
+    function copyLink() {
+        navigator.clipboard.writeText('https://cousined1.github.io/romantasy-quiz/');
+        const btns = document.querySelectorAll('.share-btn');
+        btns[2].textContent = '✅ Copied!';
+        setTimeout(() => { btns[2].textContent = '🔗 Copy Link'; }, 2000);
+    }
+    </script>
+</body>
+</html>
